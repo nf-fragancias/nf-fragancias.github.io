@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NF Fragancias | Perfumes Originales Uruguay</title>
+    <meta name="description" content="Perfumes 100% originales en Uruguay. Fragancias árabes, nicho y de diseñador a gran precio. Envíos a todo el país. Club de Nuit, Lattafa, Afnan y más.">
+    <meta name="keywords" content="perfumes árabes Uruguay, perfumes originales Montevideo, Lattafa Uruguay, Afnan Uruguay, perfumes virales TikTok, Club de Nuit Uruguay, NF Fragancias">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cyan: #04F3F6;
+            --cyan-60: rgba(0,194,255,0.6);
+            --cyan-30: rgba(0,194,255,0.3);
+            --cyan-15: rgba(0,194,255,0.15);
+            --cyan-08: rgba(0,194,255,0.08);
+            --black: #050505;
+            --dark1: #111111;
+            --dark2: #1E1E1E;
+            --white: #FFFFFF;
+            --white-70: rgba(255,255,255,0.7);
+            --white-40: rgba(255,255,255,0.4);
+            --border: rgba(255,255,255,0.08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-14px); }
+        }
+        @keyframes orb {
+            0%,100% { transform: scale(1) translate(0,0); }
+            50%      { transform: scale(1.15) translate(18px,-12px); }
+        }
+        @keyframes waPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70%  { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 22px 48px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all .3s ease;
+        }
+        nav.scrolled {
+            background: rgba(5,5,5,0.96);
+            backdrop-filter: blur(20px);
+            padding: 14px 48px;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-size: 1.5rem; font-weight: 900; letter-spacing: .06em;
+            color: var(--cyan); text-decoration: none; text-transform: uppercase;
+        }
+        .nav-logo span { color: var(--white); }
+        .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+        .nav-links a {
+            color: var(--white-70); text-decoration: none;
+            font-size: .82rem; font-weight: 500; letter-spacing: .06em;
+            text-transform: uppercase; transition: color .25s;
+        }
+        .nav-links a:hover { color: var(--cyan); }
+        .nav-cta {
+            background: var(--cyan) !important; color: var(--black) !important;
+            padding: 10px 20px; border-radius: 8px; font-weight: 700 !important;
+            transition: all .25s !important;
+        }
+        .nav-cta:hover { background: #fff !important; box-shadow: 0 0 20px var(--cyan-30); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 120px 48px 80px; position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 72% 42%, rgba(0,194,255,.09) 0%, transparent 55%),
+                radial-gradient(ellipse at 12% 82%, rgba(0,194,255,.05) 0%, transparent 40%);
+        }
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); animation: orb 9s ease-in-out infinite;
+        }
+        .orb-1 { width: 420px; height: 420px; background: rgba(0,194,255,.07); top: -80px; right: 8%; }
+        .orb-2 { width: 260px; height: 260px; background: rgba(0,194,255,.05); bottom: 8%; left: 4%; animation-delay: 3.5s; }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 1200px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+        }
+        .hero-text { animation: fadeInUp .75s ease forwards; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--cyan-08); border: 1px solid var(--cyan-30);
+            color: var(--cyan); font-size: .72rem; font-weight: 600;
+            letter-spacing: .12em; text-transform: uppercase;
+            padding: 8px 16px; border-radius: 100px; margin-bottom: 22px;
+        }
+        .hero-badge::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--cyan); flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            font-weight: 900; line-height: 1.08;
+            text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 20px;
+        }
+        .hero-title .highlight { color: var(--cyan); display: block; }
+
+        .hero-sub {
+            color: var(--white-70); font-size: 1.05rem; font-weight: 300;
+            line-height: 1.7; margin-bottom: 40px; max-width: 460px;
+        }
+
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: var(--cyan); color: var(--black);
+            padding: 15px 30px; border-radius: 10px;
+            font-weight: 700; font-size: .9rem;
+            text-decoration: none; text-transform: uppercase; letter-spacing: .05em;
+            transition: all .3s; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: #fff; box-shadow: 0 0 28px var(--cyan-30); transform: translateY(-2px); }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: transparent; color: var(--white);
+            padding: 15px 30px; border-radius: 10px;
+            font-weight: 600; font-size: .9rem;
+            text-decoration: none; text-transform: uppercase; letter-spacing: .05em;
+            transition: all .3s; border: 1px solid var(--border); cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--cyan-60); color: var(--cyan); background: var(--cyan-08); }
+
+        .hero-stats {
+            display: flex; gap: 32px; margin-top: 48px;
+            padding-top: 38px; border-top: 1px solid var(--border);
+        }
+        .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--cyan); }
+        .stat-lbl { font-size: .68rem; color: var(--white-40); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+
+        .hero-visual {
+            position: relative; display: flex; justify-content: center; align-items: center;
+            animation: fadeInUp .75s ease .2s both;
+        }
+        .hero-main-img {
+            width: 380px; height: 380px; overflow: visible; position: relative; background: transparent;
+            animation: float 6s ease-in-out infinite; z-index: 2;
+        }
+        .hero-main-img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 30px rgba(0,194,255,0.5)) drop-shadow(0 0 60px rgba(0,194,255,0.2)); }
+
+        .hero-float {
+            position: absolute; border-radius: 14px; overflow: hidden;
+            border: 1px solid rgba(0,194,255,0.3); box-shadow: 0 10px 30px rgba(0,0,0,.4);
+            background: #fff; mix-blend-mode: multiply;
+        }
+        .hero-float.f1 { width: 135px; height: 170px; top: 4%; right: 0; animation: float 7s ease-in-out 1.2s infinite; }
+        .hero-float.f2 { width: 115px; height: 145px; bottom: 4%; left: 0; animation: float 8s ease-in-out 2.4s infinite; }
+        .hero-float img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+
+        /* SECTIONS */
+        section { padding: 100px 48px; }
+        .inner { max-width: 1200px; margin: 0 auto; }
+        .sec-label { font-size: .72rem; font-weight: 600; color: var(--cyan); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+        .sec-title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 14px; }
+        .sec-sub { color: var(--white-70); font-size: .98rem; font-weight: 300; max-width: 520px; margin-bottom: 56px; }
+
+        /* PRODUCTS */
+        #productos { background: var(--dark1); }
+        .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+
+        .product-card {
+            background: var(--dark2); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; transition: all .4s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px); border-color: var(--cyan-30);
+            box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 30px var(--cyan-08);
+        }
+        .p-img { width: 100%; height: 260px; overflow: hidden; position: relative; }
+        .p-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .product-card:hover .p-img img { transform: scale(1.08); }
+        .p-img.transp { background: radial-gradient(ellipse at center, rgba(0,194,255,0.07) 0%, transparent 70%); }
+        .p-img.transp img { object-fit: contain; padding: 20px; transform: none !important; transition: transform .4s ease; }
+        .product-card:hover .p-img.transp img { transform: scale(1.06) !important; }
+        .p-tag {
+            position: absolute; top: 13px; left: 13px;
+            background: var(--cyan); color: var(--black);
+            font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+            padding: 4px 10px; border-radius: 6px;
+        }
+        .p-body { padding: 20px; }
+        .p-cat { font-size: .68rem; color: var(--cyan); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px; }
+        .p-name { font-size: .98rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; }
+        .p-desc { font-size: .78rem; color: var(--white-40); font-weight: 300; margin-bottom: 16px; line-height: 1.5; }
+        .p-foot { display: flex; align-items: center; justify-content: space-between; }
+        .p-price { font-size: .82rem; color: var(--white-70); }
+        .btn-ask {
+            background: var(--cyan-08); color: var(--cyan);
+            border: 1px solid var(--cyan-30);
+            padding: 8px 16px; border-radius: 8px;
+            font-size: .76rem; font-weight: 600;
+            text-decoration: none; text-transform: uppercase; letter-spacing: .05em;
+            transition: all .3s;
+        }
+        .btn-ask:hover { background: var(--cyan); color: var(--black); }
+
+        /* CATEGORIES */
+        #categorias { background: var(--black); }
+        .cats-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
+        .cat-card {
+            background: var(--dark1); border: 1px solid var(--border);
+            border-radius: 14px; padding: 30px 20px; text-align: center;
+            text-decoration: none; color: var(--white); transition: all .35s ease;
+        }
+        .cat-card:hover {
+            border-color: var(--cyan-60); background: var(--cyan-08);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.3), 0 0 20px var(--cyan-08);
+        }
+        .cat-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+        .cat-name { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+        .cat-sub { font-size: .68rem; color: var(--white-40); line-height: 1.4; }
+
+        /* TRUST */
+        #confianza { background: var(--dark1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; }
+        .trust-item { text-align: center; padding: 20px 16px; }
+        .trust-icon {
+            width: 54px; height: 54px;
+            background: var(--cyan-08); border: 1px solid var(--cyan-30);
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px; font-size: 1.4rem;
+        }
+        .trust-title { font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+        .trust-desc { font-size: .8rem; color: var(--white-40); font-weight: 300; line-height: 1.6; }
+
+        /* GALLERY */
+        #galeria { background: var(--black); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+        .gallery-item { aspect-ratio: 1; border-radius: 10px; overflow: hidden; position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: rgba(0,194,255,.18); opacity: 0; transition: opacity .3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-cta { text-align: center; margin-top: 40px; }
+
+        /* WHATSAPP FLOAT */
+        .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; }
+        .wa-btn {
+            display: flex; align-items: center; gap: 11px;
+            background: #25D366; color: #fff;
+            text-decoration: none; padding: 13px 22px; border-radius: 60px;
+            font-weight: 700; font-size: .88rem;
+            box-shadow: 0 8px 28px rgba(37,211,102,.4);
+            animation: waPulse 2.5s ease-in-out infinite; transition: all .3s;
+        }
+        .wa-btn:hover { transform: scale(1.05); box-shadow: 0 12px 40px rgba(37,211,102,.6); }
+        .wa-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+        /* FOOTER */
+        footer { background: var(--dark1); border-top: 1px solid var(--border); padding: 60px 48px 28px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; margin-bottom: 48px; }
+        .footer-logo { font-size: 1.7rem; font-weight: 900; color: var(--cyan); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+        .footer-desc { font-size: .83rem; color: var(--white-40); font-weight: 300; line-height: 1.7; max-width: 300px; }
+        .footer-col-title { font-size: .7rem; font-weight: 700; color: var(--white-40); text-transform: uppercase; letter-spacing: .14em; margin-bottom: 18px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .footer-links a { color: var(--white-70); text-decoration: none; font-size: .83rem; transition: color .25s; }
+        .footer-links a:hover { color: var(--cyan); }
+        .footer-bottom {
+            padding-top: 28px; border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .footer-copy { font-size: .76rem; color: var(--white-40); }
+        .footer-ig { display: flex; align-items: center; gap: 7px; color: var(--white-70); text-decoration: none; font-size: .8rem; transition: color .25s; }
+        .footer-ig:hover { color: var(--cyan); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(2,1fr); }
+            .cats-grid { grid-template-columns: repeat(3,1fr); }
+        }
+        @media (max-width: 768px) {
+            /* CRÍTICO: mostrar todo sin depender de JS ni animaciones */
+            .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .hero-visual { animation: none !important; opacity: 1 !important; }
+            .hero-text { animation: none !important; opacity: 1 !important; }
+
+            /* Nav */
+            nav, nav.scrolled { padding: 16px 20px; }
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(5,5,5,.97); backdrop-filter: blur(20px);
+                flex-direction: column; padding: 28px 20px; gap: 18px;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+
+            /* Secciones */
+            section { padding: 60px 18px; }
+            #hero { padding: 90px 18px 50px; min-height: auto; }
+
+            /* Hero */
+            .hero-content { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+            .hero-visual { order: -1; }
+            .hero-main-img { width: auto; height: auto; background: none; animation: none !important; transform: none !important; position: static; z-index: auto; }
+            .hero-main-img img { width: 240px; height: 240px; }
+            .hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+            .hero-sub { margin: 0 auto 28px; font-size: .92rem; }
+            .hero-actions { justify-content: center; flex-direction: column; align-items: center; gap: 12px; }
+            .btn-primary, .btn-outline { width: 100%; max-width: 300px; justify-content: center; padding: 14px 24px; }
+
+            /* Productos */
+            .products-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+            .p-img { height: 170px; }
+            .p-name { font-size: .86rem; }
+            .p-body { padding: 14px; }
+            .p-desc { display: none; }
+            .p-foot { flex-direction: column; gap: 8px; align-items: flex-start; }
+            .btn-ask { width: 100%; text-align: center; justify-content: center; }
+
+            /* Catálogo */
+            .catalog-search-wrap { max-width: 100%; }
+            .catalog-filters { gap: 6px; }
+            .filter-btn { padding: 7px 14px; font-size: .68rem; }
+
+            /* Categorías */
+            .cats-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+            .cat-card { padding: 22px 14px; }
+
+            /* Confianza */
+            .trust-grid { grid-template-columns: repeat(2,1fr); gap: 14px; }
+
+            /* Footer */
+            .footer-top { grid-template-columns: 1fr; gap: 28px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+            /* WhatsApp */
+            .wa-float { bottom: 20px; right: 16px; }
+            .wa-btn { width: 56px; height: 56px; padding: 0; border-radius: 50%; justify-content: center; }
+            .wa-text { display: none; }
+        }
+
+        @media (max-width: 420px) {
+            .hero-main-img { width: auto; height: auto; background: none; animation: none !important; transform: none !important; position: static; z-index: auto; }
+            .hero-main-img img { width: 210px; height: 210px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .p-img { height: 220px; }
+            .p-desc { display: block; }
+            .p-foot { flex-direction: row; align-items: center; }
+            .btn-ask { width: auto; }
+            .sec-title { font-size: 1.6rem; }
+            .cats-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        /* CATALOG */
+        #catalogo { background: var(--dark1); }
+        .catalog-search-wrap { position: relative; max-width: 500px; margin-bottom: 28px; }
+        .catalog-search {
+            width: 100%; background: var(--dark2); border: 1px solid var(--border);
+            border-radius: 12px; padding: 13px 18px 13px 46px;
+            color: var(--white); font-family: 'Poppins', sans-serif;
+            font-size: .88rem; outline: none; transition: border-color .25s;
+        }
+        .catalog-search:focus { border-color: var(--cyan-60); }
+        .catalog-search::placeholder { color: var(--white-40); }
+        .catalog-search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: .4; pointer-events: none; }
+        .catalog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+        .filter-btn {
+            background: var(--dark2); border: 1px solid var(--border);
+            color: var(--white-70); padding: 8px 18px; border-radius: 100px;
+            font-family: 'Poppins', sans-serif; font-size: .72rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
+            cursor: pointer; transition: all .25s;
+        }
+        .filter-btn:hover { border-color: var(--cyan-30); color: var(--cyan); }
+        .filter-btn.active { background: var(--cyan); border-color: var(--cyan); color: var(--black); }
+        .catalog-count { font-size: .76rem; color: var(--white-40); margin-bottom: 18px; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+        .cat-item {
+            background: var(--dark2); border: 1px solid var(--border);
+            border-radius: 12px; padding: 15px 13px; transition: all .3s;
+            display: flex; flex-direction: column; gap: 7px;
+        }
+        .cat-item:hover { border-color: var(--cyan-30); transform: translateY(-2px); background: #242424; }
+        .cat-item-brand { font-size: .6rem; color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+        .cat-item-name { font-size: .78rem; font-weight: 700; text-transform: uppercase; line-height: 1.3; flex: 1; }
+        .cat-item-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; gap: 8px; }
+        .cat-item-price { font-size: .92rem; font-weight: 800; color: var(--cyan); white-space: nowrap; }
+        .cat-item-img { height: 115px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+        .cat-item-img img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .btn-wa-sm {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--cyan-08); color: var(--cyan);
+            border: 1px solid var(--cyan-30); padding: 6px 11px;
+            border-radius: 7px; font-family: 'Poppins', sans-serif;
+            font-size: .64rem; font-weight: 700;
+            text-decoration: none; text-transform: uppercase;
+            letter-spacing: .05em; transition: all .25s; white-space: nowrap; flex-shrink: 0;
+        }
+        .btn-wa-sm:hover { background: var(--cyan); color: var(--black); }
+        .catalog-empty { text-align: center; color: var(--white-40); padding: 60px 20px; font-size: .9rem; }
+        @media (max-width: 1024px) { .catalog-grid { grid-template-columns: repeat(3,1fr); } }
+        @media (max-width: 600px) { .catalog-grid { grid-template-columns: repeat(2,1fr); gap: 8px; } .cat-item { padding: 12px 10px; } }
+    </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1986912898589098');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1986912898589098&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="#" class="nav-logo">NF <span>Fragancias</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#productos">Catálogo</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#confianza">Nosotros</a></li>
+        <li><a href="#galeria">Instagram</a></li>
+        <li><a href="https://wa.me/59898148932?text=Hola!%20Vi%20la%20web%20de%20NF%20Fragancias%20y%20quiero%20consultar%20por%20un%20perfume." class="nav-cta" target="_blank">WhatsApp</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge">Perfumes originales · Montevideo, Uruguay</div>
+            <h1 class="hero-title">
+                Fragancias virales
+                <span class="highlight">que impactan</span>
+            </h1>
+            <p class="hero-sub">
+                Perfumes árabes, nicho y de diseñador a gran precio.<br>
+                100% originales, sellados. Envíos a todo Uruguay.
+            </p>
+            <div class="hero-actions">
+                <a href="#productos" class="btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    Ver catálogo
+                </a>
+                <a href="https://wa.me/59898148932?text=Hola!%20Vi%20la%20web%20de%20NF%20Fragancias%20y%20quiero%20consultar%20por%20un%20perfume." class="btn-outline" target="_blank">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.975-1.307A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                    Consultar ahora
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-main-img">
+                <img src="assets/logo.png" alt="NF Fragancias logo">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos">
+    <div class="inner">
+        <p class="sec-label fade-in">Catálogo destacado</p>
+        <h2 class="sec-title fade-in">Los más pedidos</h2>
+        <p class="sec-sub fade-in">Fragancias virales en TikTok y favoritas de nuestra comunidad.</p>
+        <div class="products-grid">
+
+            <div class="product-card fade-in">
+                <div class="p-img transp">
+                    <img src="assets/dark-375x500.123313.2x.avif" alt="9PM Night Out" loading="lazy">
+                    <span class="p-tag">Viral TikTok</span>
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Árabe</p>
+                    <h3 class="p-name">9PM Night Out</h3>
+                    <p class="p-desc">Notas amaderadas y especiadas. Proyección brutal.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Consultar precio</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20consultar%20por%209PM%20Night%20Out." class="btn-ask" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="p-img transp">
+                    <img src="assets/dark-375x500.94713.2x.avif" alt="Liquid Brun" loading="lazy">
+                    <span class="p-tag">Árabe</span>
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Árabe</p>
+                    <h3 class="p-name">Liquid Brun</h3>
+                    <p class="p-desc">Vainilla cremosa, cálido y adictivo. Un clásico moderno.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Consultar precio</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20consultar%20por%20Liquid%20Brun." class="btn-ask" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="p-img transp">
+                    <img src="assets/dark-375x500.34696.2x.avif" alt="Club de Nuit" loading="lazy">
+                    <span class="p-tag">Bestseller</span>
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Árabe</p>
+                    <h3 class="p-name">Club de Nuit</h3>
+                    <p class="p-desc">El clon de Creed Aventus. Éxito absoluto.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Consultar precio</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20consultar%20por%20Club%20de%20Nuit." class="btn-ask" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="p-img transp">
+                    <img src="assets/dark-375x500.101124.2x.avif" alt="Asad Bourbon" loading="lazy">
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Árabe</p>
+                    <h3 class="p-name">Asad Bourbon</h3>
+                    <p class="p-desc">Vainilla borbón y cuero. Presencia dominante.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Consultar precio</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20consultar%20por%20Asad%20Bourbon." class="btn-ask" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="p-img transp">
+                    <img src="assets/dark-375x500.83132.2x.avif" alt="Mandarin Sky" loading="lazy">
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Árabe</p>
+                    <h3 class="p-name">Mandarin Sky</h3>
+                    <p class="p-desc">Cítrico fresco con base amaderada. Irresistible.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Consultar precio</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20consultar%20por%20Mandarin%20Sky." class="btn-ask" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="p-img">
+                    <img src="assets/unnamed.png" alt="Ver más" loading="lazy">
+                    <span class="p-tag">+50 fragancias</span>
+                </div>
+                <div class="p-body">
+                    <p class="p-cat">Catálogo completo</p>
+                    <h3 class="p-name">Ver todo</h3>
+                    <p class="p-desc">Muchas más fragancias disponibles. Consultanos por tu favorita.</p>
+                    <div class="p-foot">
+                        <span class="p-price">Stock disponible</span>
+                        <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20el%20cat%C3%A1logo%20completo." class="btn-ask" target="_blank">Ver todo</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalogo">
+    <div class="inner">
+        <p class="sec-label fade-in">Catálogo completo</p>
+        <h2 class="sec-title fade-in">Todas las fragancias</h2>
+        <p class="sec-sub fade-in">200+ perfumes disponibles. Buscá por nombre o filtrá por marca.</p>
+        <div class="catalog-search-wrap fade-in">
+            <svg class="catalog-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="catalogSearch" class="catalog-search" placeholder="Buscar fragancia...">
+        </div>
+        <div class="catalog-filters fade-in">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="Lattafa">Lattafa</button>
+            <button class="filter-btn" data-filter="Armaf">Armaf</button>
+            <button class="filter-btn" data-filter="French Avenue">French Avenue</button>
+            <button class="filter-btn" data-filter="Maison Alhambra">Maison Alhambra</button>
+            <button class="filter-btn" data-filter="Afnan">Afnan</button>
+            <button class="filter-btn" data-filter="Rasasi">Rasasi</button>
+            <button class="filter-btn" data-filter="Diseñador">Diseñador</button>
+            <button class="filter-btn" data-filter="Otros">Otros</button>
+        </div>
+        <p class="catalog-count" id="catalogCount"></p>
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <p class="catalog-empty" id="catalogEmpty" style="display:none">No se encontraron resultados.</p>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categorias">
+    <div class="inner">
+        <p class="sec-label fade-in">Explorar</p>
+        <h2 class="sec-title fade-in">Categorías</h2>
+        <p class="sec-sub fade-in">Encontrá la fragancia perfecta para cada momento.</p>
+        <div class="cats-grid">
+            <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20perfumes%20árabes." class="cat-card fade-in" target="_blank">
+                <span class="cat-icon">🕌</span>
+                <p class="cat-name">Árabes</p>
+                <p class="cat-sub">Lattafa · Afnan · Armaf</p>
+            </a>
+            <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20perfumes%20de%20dise%C3%B1ador." class="cat-card fade-in" target="_blank">
+                <span class="cat-icon">✨</span>
+                <p class="cat-name">Diseñador</p>
+                <p class="cat-sub">Dior · Versace · Prada</p>
+            </a>
+            <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20los%20perfumes%20virales." class="cat-card fade-in" target="_blank">
+                <span class="cat-icon">🔥</span>
+                <p class="cat-name">Virales TikTok</p>
+                <p class="cat-sub">Los más comentados</p>
+            </a>
+            <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20perfumes%20masculinos." class="cat-card fade-in" target="_blank">
+                <span class="cat-icon">⚡</span>
+                <p class="cat-name">Masculinos</p>
+                <p class="cat-sub">Potencia y carácter</p>
+            </a>
+            <a href="https://wa.me/59898148932?text=Hola!%20Quiero%20ver%20perfumes%20unisex." class="cat-card fade-in" target="_blank">
+                <span class="cat-icon">💎</span>
+                <p class="cat-name">Unisex</p>
+                <p class="cat-sub">Para todos</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST -->
+<section id="confianza">
+    <div class="inner">
+        <p class="sec-label fade-in" style="text-align:center">¿Por qué elegirnos?</p>
+        <h2 class="sec-title fade-in" style="text-align:center">Calidad garantizada</h2>
+        <p class="sec-sub fade-in" style="text-align:center;margin:0 auto 56px">Todo lo que necesitás saber antes de comprar.</p>
+        <div class="trust-grid">
+            <div class="trust-item fade-in">
+                <div class="trust-icon">✅</div>
+                <h3 class="trust-title">100% originales</h3>
+                <p class="trust-desc">Todos nuestros perfumes son auténticos. Sin copias, sin imitaciones.</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon">🚚</div>
+                <h3 class="trust-title">Envíos a Uruguay</h3>
+                <p class="trust-desc">Despachamos a todo el país. Rápido y seguro a tu puerta.</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon">📦</div>
+                <h3 class="trust-title">Sellados</h3>
+                <p class="trust-desc">Todos los productos llegan en su caja original, sellados de fábrica.</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon">⭐</div>
+                <h3 class="trust-title">Atención personalizada</h3>
+                <p class="trust-desc">Te ayudamos a elegir la fragancia perfecta para vos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria">
+    <div class="inner">
+        <p class="sec-label fade-in">Instagram</p>
+        <h2 class="sec-title fade-in">@nf.fragancias</h2>
+        <p class="sec-sub fade-in">Seguínos para ver novedades, reseñas y sorpresas.</p>
+        <div class="gallery-grid">
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/unnamed.png" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/dark-375x500.123313.2x.avif" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/dark-375x500.94713.2x.avif" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/dark-375x500.34696.2x.avif" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/dark-375x500.101124.2x.avif" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/dark-375x500.64464.2x.avif" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/unnamed.png" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/WhatsApp Image 2026-05-19 at 6.11.31 PM.png" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+            <a class="gallery-item fade-in" href="https://www.instagram.com/nf.fragancias/" target="_blank">
+                <img src="assets/unnamed.png" alt="NF Fragancias" loading="lazy">
+                <div class="gallery-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="white" stroke="none"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+            </a>
+        </div>
+        <div class="gallery-cta fade-in">
+            <a href="https://www.instagram.com/nf.fragancias/" class="btn-primary" target="_blank">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Seguir en Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+    <a href="https://wa.me/59898148932?text=Hola!%20Vi%20la%20web%20de%20NF%20Fragancias%20y%20quiero%20consultar%20por%20un%20perfume." class="wa-btn" target="_blank" aria-label="Consultar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.975-1.307A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        <span class="wa-text">Consultar ahora</span>
+    </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <p class="footer-logo">NF Fragancias</p>
+                <p class="footer-desc">Perfumes árabes, nicho y de diseñador a gran precio en Uruguay. 100% originales, sellados. Tu fragancia favorita te espera.</p>
+            </div>
+            <div>
+                <p class="footer-col-title">Explorar</p>
+                <ul class="footer-links">
+                    <li><a href="#productos">Catálogo</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#confianza">Nosotros</a></li>
+                    <li><a href="#galeria">Instagram</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Contacto</p>
+                <ul class="footer-links">
+                    <li><a href="https://www.instagram.com/nf.fragancias/" target="_blank">@nf.fragancias</a></li>
+                    <li><a href="https://wa.me/59898148932" target="_blank">098 148 932</a></li>
+                    <li><a href="#">Montevideo, Uruguay</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 NF Fragancias · Montevideo, Uruguay</p>
+            <a href="https://www.instagram.com/nf.fragancias/" class="footer-ig" target="_blank">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                @nf.fragancias
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const delay = parseInt(entry.target.dataset.i || 0) * 80;
+                setTimeout(() => entry.target.classList.add('visible'), delay);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+        el.dataset.i = i % 5;
+        observer.observe(el);
+    });
+
+    // Fallback para móvil/archivo local: si el observer no dispara, mostrar todo
+    setTimeout(() => {
+        document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+    }, 900);
+
+    // CATALOG
+    const CATALOG = [
+      {n:"9PM NIGHT OUT",p:3590,b:"Afnan"},
+      {n:"9PM NORMAL",p:2690,b:"Afnan"},
+      {n:"9AM DIVE",p:2790,b:"Afnan"},
+      {n:"MANDARIN SKY 100ML",p:2600,b:"Armaf"},
+      {n:"RAYHAAN ELIXIR",p:3100,b:"Otros"},
+      {n:"AL HARAMAIN DUBAI NIGHT",p:3990,b:"Otros"},
+      {n:"AL HARAMAIN AMBER OUD GOLD EDITION",p:3490,b:"Otros"},
+      {n:"ODYSSEY AQUA",p:2950,b:"Armaf"},
+      {n:"OUD FOR GLORY BLACK",p:2390,b:"Lattafa"},
+      {n:"FRENCH AVENUE AETHER EXTRAIT",p:3360,b:"French Avenue"},
+      {n:"CLUB DE NUIT LIMITED EDITION 105ML",p:4490,b:"Armaf"},
+      {n:"CLUB DE NUIT MAN",p:2290,b:"Armaf"},
+      {n:"CLUB DE NUIT PRECIEUX",p:3290,b:"Armaf"},
+      {n:"LIQUID BRUN DE FRENCH AVENUE",p:2790,b:"French Avenue"},
+      {n:"FRENCH AVENUE VENENO SCARLET",p:3490,b:"French Avenue"},
+      {n:"FRENCH AVENUE SPECTRE GHOST",p:2890,b:"French Avenue"},
+      {n:"LATTAFA MUSAMAM",p:2290,b:"Lattafa"},
+      {n:"CLUB DE NUIT URBAN MAN",p:2990,b:"Armaf"},
+      {n:"ODYSSEY HOMME BLACK",p:2290,b:"Armaf"},
+      {n:"ODYSSEY HOMME WHITE",p:2090,b:"Armaf"},
+      {n:"YARA MOI",p:1990,b:"Lattafa"},
+      {n:"KHAMRAH",p:1990,b:"Lattafa"},
+      {n:"LATTAFA YARA TOUS",p:2290,b:"Lattafa"},
+      {n:"LATTAFA YARA CANDY",p:2290,b:"Lattafa"},
+      {n:"LATTAFA YARA ROSA",p:2290,b:"Lattafa"},
+      {n:"LATTAFA YARA ELIXIR",p:2890,b:"Lattafa"},
+      {n:"LATTAFA KHAMRAH QAHWA",p:2490,b:"Lattafa"},
+      {n:"LATTAFA KHAMWAH DUKHAN",p:2490,b:"Lattafa"},
+      {n:"LATTAFA ASAD",p:2360,b:"Lattafa"},
+      {n:"LATTAFA ASAD ZANZIBAR",p:2520,b:"Lattafa"},
+      {n:"LATTAFA ASAD BOURBON",p:2450,b:"Lattafa"},
+      {n:"LATTAFA ASAD ELIXIR",p:2690,b:"Lattafa"},
+      {n:"LATTAFA FAKHAR MEN",p:2490,b:"Lattafa"},
+      {n:"LATTAFA FAKHAR MEN PLATINUM",p:2690,b:"Lattafa"},
+      {n:"LATTAFA FAKHAR WOMEN",p:2390,b:"Lattafa"},
+      {n:"LATTAFA FAKHAR GOLD",p:2450,b:"Lattafa"},
+      {n:"LATTAFA CONFIDENTIAL GOLD",p:2350,b:"Lattafa"},
+      {n:"LATTAFA CONFIDENTIAL PLATINUM",p:2350,b:"Lattafa"},
+      {n:"LATTAFA MAAHIR LEGACY",p:2500,b:"Lattafa"},
+      {n:"LATTAFA MAAHIR GOLD",p:2500,b:"Lattafa"},
+      {n:"LATTAFA MAAHIR BLACK",p:2500,b:"Lattafa"},
+      {n:"LATTAFA THE KINGDOM MEN",p:2490,b:"Lattafa"},
+      {n:"LATTAFA THE KINGDOM WOMEN",p:2490,b:"Lattafa"},
+      {n:"LATTAFA MUSAMAM WHITE",p:2890,b:"Lattafa"},
+      {n:"LATTAFA QAED AL FURSAN UNLIMITED",p:2290,b:"Lattafa"},
+      {n:"LATTAFA QAED AL FURSAN",p:2290,b:"Lattafa"},
+      {n:"LATTAFA SAKEENA",p:2320,b:"Lattafa"},
+      {n:"LATTAFA EMAAN",p:2490,b:"Lattafa"},
+      {n:"LATTAFA HER CONFESSION",p:2590,b:"Lattafa"},
+      {n:"LATTAFA HIS CONFESSION",p:2790,b:"Lattafa"},
+      {n:"LATTAFA NEBRAS",p:2790,b:"Lattafa"},
+      {n:"LATTAFA BADE'E AL OUD HONOR & GLORY",p:2320,b:"Lattafa"},
+      {n:"LATTAFA BADE'E AL OUD AMETHYST",p:2320,b:"Lattafa"},
+      {n:"LATTAFA BADE AL OUD SUBLIME",p:2320,b:"Lattafa"},
+      {n:"LATTAFA BADE AL OUD BUSH",p:2320,b:"Lattafa"},
+      {n:"LATTAFA VICTORIA",p:2420,b:"Lattafa"},
+      {n:"LATTAFA ECLAIRE PISTACHE",p:2490,b:"Lattafa"},
+      {n:"LATTAFA ECLAIRE",p:2490,b:"Lattafa"},
+      {n:"LATTAFA ECLAIRE BOAT",p:2490,b:"Lattafa"},
+      {n:"LATTAFA ATLAS",p:2520,b:"Lattafa"},
+      {n:"LATTAFA TERIAQ",p:2890,b:"Lattafa"},
+      {n:"LATTAFA TERIAQ INTENSE",p:2890,b:"Lattafa"},
+      {n:"LATTAFA PETRA",p:2800,b:"Lattafa"},
+      {n:"LATTAFA AJAYEB",p:2325,b:"Lattafa"},
+      {n:"LATTAFA MAYAR NATURAL INTENSE",p:2490,b:"Lattafa"},
+      {n:"MAYAR CHERRY",p:2590,b:"Lattafa"},
+      {n:"LATTAFA BLUE OUD",p:2200,b:"Lattafa"},
+      {n:"LATTAFA JASOOR",p:2590,b:"Lattafa"},
+      {n:"LATTAFA GIVE ME GOURMAND MALLOW MADNESS",p:2890,b:"Lattafa"},
+      {n:"LATTAFA GIVE ME GOURMAND WHIPPED PLEASURE",p:2890,b:"Lattafa"},
+      {n:"LATTAFA GIVE ME GOURMAND VANILLA FREAK",p:2890,b:"Lattafa"},
+      {n:"LATTAFA GIVE ME GOURMAND BERRY ON TOP",p:2890,b:"Lattafa"},
+      {n:"LATTAFA GIVE ME GOURMAND CHOCO OVERDOSE",p:2890,b:"Lattafa"},
+      {n:"LATTAFA AJWAD 60ML",p:2450,b:"Lattafa"},
+      {n:"LATTAFA VINTAGE RADIO",p:2390,b:"Lattafa"},
+      {n:"LATTAFA AFEEF",p:2890,b:"Lattafa"},
+      {n:"LATTAFA HAYAATI AL MALEKY",p:2390,b:"Lattafa"},
+      {n:"LATTAFA HAYAATI EXTRAIT GOLD",p:1990,b:"Lattafa"},
+      {n:"LATTAFA HAYAATI BLACK",p:2250,b:"Lattafa"},
+      {n:"ARMAF ODYSSEY LIMONI",p:2300,b:"Armaf"},
+      {n:"ARMAF ODYSSEY TYRANT",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY SPECTRA",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY AOUD",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY CHOCOLAT DUBAI",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY REVOLUTION",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY EAU DA MONTAGNE",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY COFFEE",p:2890,b:"Armaf"},
+      {n:"ARMAF ODYSSEY CANDEE",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY BAHAMAS",p:2690,b:"Armaf"},
+      {n:"ARMAF ODYSSEY MEGA",p:2690,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT ICONIC",p:3090,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT INTENSE MEN 100ML",p:2630,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT URBAN MEN ELIXIR",p:3150,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT SILLAGE",p:3000,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT BLING 75ML",p:3400,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT MILESTONE",p:3190,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT WOMEN",p:2490,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT WOMEN INTENSE",p:2620,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT MALEKA",p:3190,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT UNTOLD",p:3370,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT EXTRAIT DE PARFUM",p:4200,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT IMPERIALE",p:3000,b:"Armaf"},
+      {n:"ARMAF CLUB DE NUIT PRECIEUX IV 50ML",p:3800,b:"Armaf"},
+      {n:"ARMAF YUM YUM",p:3240,b:"Armaf"},
+      {n:"AFNAN 9PM ELIXIR",p:3000,b:"Afnan"},
+      {n:"AFNAN POUR FEMME",p:2490,b:"Afnan"},
+      {n:"BHARARA KING 100ML",p:3990,b:"Otros"},
+      {n:"BHARARA KING FEMME",p:4290,b:"Otros"},
+      {n:"BHARARA KING DON",p:4290,b:"Otros"},
+      {n:"AL HARAMAIN AQUA DUBAI 100ML",p:3990,b:"Otros"},
+      {n:"HAWAS ICE",p:2690,b:"Rasasi"},
+      {n:"HAWAS FOR HIM",p:2690,b:"Rasasi"},
+      {n:"HAWAS FOR HER",p:3000,b:"Rasasi"},
+      {n:"HAWAS PINK",p:3000,b:"Rasasi"},
+      {n:"HAWAS FIRE",p:3000,b:"Rasasi"},
+      {n:"HAWAS ECLAT",p:3000,b:"Rasasi"},
+      {n:"FRENCH AVENUE VULCAN FEU",p:3490,b:"French Avenue"},
+      {n:"FRENCH AVENUE VULCAN BAIE",p:3490,b:"French Avenue"},
+      {n:"FRENCH AVENUE AZZURE",p:2590,b:"French Avenue"},
+      {n:"FRENCH AVENUE COCOA MORADO",p:2590,b:"French Avenue"},
+      {n:"FRENCH AVENUE IRIDA EXTRAIT",p:2790,b:"French Avenue"},
+      {n:"MAISON ALHAMBRA PINK ECLIPSE",p:2630,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA B.A.D FEMME",p:2015,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA JEAN LOWE AZURE",p:2590,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA JEAN LOWE IMMORTEL",p:2590,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA KINGSMAN",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA LA ROUGE BAROQUE",p:2060,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA LOVELY 80ML",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA N2 MEN",p:2260,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA PHILOS PURA",p:2015,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA SALVO ELIXIR 60ML",p:2000,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA SALVO EDP",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA SIGNATURES N2 50ML EDP",p:2425,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA SO CANDID POUR HOMME",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA VERSENCIA JUBILANT ESSEN EDP",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA VICTORIA FLOWER EDP",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA VICTORIA FLOWER ORCHID EDP",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA VICTORIOSO",p:2220,b:"Maison Alhambra"},
+      {n:"MAISON ALHAMBRA SCEPTRE AMAZONITE",p:2425,b:"Maison Alhambra"},
+      {n:"JPG LE MALE LE PARFUM",p:5050,b:"Diseñador"},
+      {n:"JPG LE MALE ELIXIR",p:5475,b:"Diseñador"},
+      {n:"SCANDAL LE PARFUM",p:5160,b:"Diseñador"},
+      {n:"SCANDAL EDT",p:4850,b:"Diseñador"},
+      {n:"SCANDAL WOMEN 80ML",p:5230,b:"Diseñador"},
+      {n:"SCANDAL LE PARFUM 80ML",p:5850,b:"Diseñador"},
+      {n:"SCANDAL ABSOLU 80ML",p:6090,b:"Diseñador"},
+      {n:"STRONGER YOU EDT",p:4150,b:"Diseñador"},
+      {n:"ISSEY MIYAKE WOMEN EDT",p:4180,b:"Diseñador"},
+      {n:"ISSEY MIYAKE D'OR VIOLET",p:4180,b:"Diseñador"},
+      {n:"ISSEY MIYAKE PETALE NECTAR",p:4475,b:"Diseñador"},
+      {n:"ISSEY MIYAKE PIVOINE",p:4260,b:"Diseñador"},
+      {n:"ISSEY MIYAKE MEN EDT",p:4180,b:"Diseñador"},
+      {n:"VALENTINO BORN IN ROMA UOMO",p:5390,b:"Diseñador"},
+      {n:"VALENTINO BORN IN ROMA UOMO EXTRADOSE 50ML",p:4100,b:"Diseñador"},
+      {n:"VALENTINO BORN IN ROMA UOMO CORAL FANTASY 50ML",p:3590,b:"Diseñador"},
+      {n:"VALENTINO GREEN STRAVAGANZA",p:4700,b:"Diseñador"},
+      {n:"VALENTINO DONNA BORN IN ROMA 50ML",p:5090,b:"Diseñador"},
+      {n:"VALENTINO DONNA BORN IN ROMA INTENSE 50ML",p:4615,b:"Diseñador"},
+      {n:"VALENTINO DONNA BORN IN ROMA INTENSE 100ML",p:5395,b:"Diseñador"},
+      {n:"VALENTINO DONNA BORN IN ROMA EXTRADOSE 100ML",p:6090,b:"Diseñador"},
+      {n:"VALENTINO VOCE VIVA INTENSE",p:5790,b:"Diseñador"},
+      {n:"EROS FLAME",p:4875,b:"Diseñador"},
+      {n:"EROS ENERGY",p:4560,b:"Diseñador"},
+      {n:"EROS EDT",p:4285,b:"Diseñador"},
+      {n:"EROS NAJIM",p:5620,b:"Diseñador"},
+      {n:"VERSACE CRYSTAL EMERALD EDP",p:5440,b:"Diseñador"},
+      {n:"VERSACE POUR HOMME 200ML",p:5200,b:"Diseñador"},
+      {n:"ACQUA DI GIO PROFONDO EDP",p:5590,b:"Diseñador"},
+      {n:"ACQUA DI GIO EAU DE PARFUM",p:5990,b:"Diseñador"},
+      {n:"ACQUA DI GIO PARFUM",p:6190,b:"Diseñador"},
+      {n:"ACQUA DI GIOIA",p:4610,b:"Diseñador"},
+      {n:"MY WAY 90ML",p:5760,b:"Diseñador"},
+      {n:"DIOR HOMME INTENSE",p:6380,b:"Diseñador"},
+      {n:"DIOR SAUVAGE EDT",p:4950,b:"Diseñador"},
+      {n:"DIOR SAUVAGE PARFUM",p:6320,b:"Diseñador"},
+      {n:"DIOR SAUVAGE EDP",p:5680,b:"Diseñador"},
+      {n:"GOOD GIRL JASMINE ABSOLUTE 80ML",p:5690,b:"Diseñador"},
+      {n:"GOOD GIRL BOWTASTIC",p:5510,b:"Diseñador"},
+      {n:"VERY GOOD GIRL",p:5710,b:"Diseñador"},
+      {n:"GOOD GIRL 80ML",p:5490,b:"Diseñador"},
+      {n:"BAD BOY ELIXIR 100ML",p:5230,b:"Diseñador"},
+      {n:"LA BOMBA CH",p:5490,b:"Diseñador"},
+      {n:"CH 212 NYC 100ML",p:4890,b:"Diseñador"},
+      {n:"CH 212 MEN NYC 100ML",p:4460,b:"Diseñador"},
+      {n:"HUGO BOSS BOTTLED 100ML",p:4780,b:"Diseñador"},
+      {n:"HUGO BOSS BOTTLED ELIXIR 50ML",p:4090,b:"Diseñador"},
+      {n:"HUGO BOSS FEMME 75ML",p:3790,b:"Diseñador"},
+      {n:"INVICTUS",p:4500,b:"Diseñador"},
+      {n:"INVICTUS PARFUM 100ML",p:5075,b:"Diseñador"},
+      {n:"INVICTUS VICTORY ELIXIR 200ML",p:7000,b:"Diseñador"},
+      {n:"INVICTUS VICTORY",p:4990,b:"Diseñador"},
+      {n:"ONE MILLION EDT",p:4550,b:"Diseñador"},
+      {n:"ONE MILLION ELIXIR",p:4690,b:"Diseñador"},
+      {n:"LADY MILLION ROYAL 80ML",p:5060,b:"Diseñador"},
+      {n:"PHANTOM",p:4580,b:"Diseñador"},
+      {n:"PHANTOM ELIXIR",p:4890,b:"Diseñador"},
+      {n:"MOSCHINO TOY BOY",p:4075,b:"Diseñador"},
+      {n:"MOSCHINO TOY 2",p:4075,b:"Diseñador"},
+      {n:"PRADA PARADOXE INTENSE 100ML",p:6590,b:"Diseñador"},
+      {n:"ARMANI SI EAU DE PARFUM 100ML",p:5710,b:"Diseñador"},
+      {n:"ARMANI SI PASSIONE",p:5760,b:"Diseñador"},
+      {n:"DOLCE & GABBANA DEVOTION",p:6590,b:"Diseñador"},
+      {n:"DOLCE & GABBANA THE ONE",p:5650,b:"Diseñador"},
+      {n:"LA VIE EST BELLE 100ML",p:5370,b:"Diseñador"},
+      {n:"LA VIE EST BELLE 50ML",p:4520,b:"Diseñador"},
+      {n:"MIRACLE",p:4860,b:"Diseñador"},
+      {n:"TRESOR LEAU DE PARFUM",p:5230,b:"Diseñador"},
+      {n:"IDOLE POWER",p:5360,b:"Diseñador"},
+      {n:"IDOLE LE PARFUM",p:5450,b:"Diseñador"},
+      {n:"YSL LIBRE EDP 90ML",p:6080,b:"Diseñador"},
+      {n:"YSL MYSLF LE PARFUM 60ML",p:4890,b:"Diseñador"},
+      {n:"YSL MYSLF EDP 100ML",p:5620,b:"Diseñador"},
+      {n:"ALLURE HOMME SPORT",p:6490,b:"Diseñador"},
+      {n:"BLEU DE CHANEL",p:7620,b:"Diseñador"},
+      {n:"AZZARO WANTED ELIXIR",p:5390,b:"Diseñador"},
+      {n:"AZZARO WANTED PARFUM",p:4690,b:"Diseñador"},
+      {n:"AZZARO EDP INTENSE",p:4590,b:"Diseñador"},
+      {n:"POLO BLUE 125ML",p:5010,b:"Diseñador"},
+      {n:"POLO BLUE PARFUM 125ML",p:5010,b:"Diseñador"},
+      {n:"POLO RED PARFUM 125ML",p:4890,b:"Diseñador"},
+      {n:"EUPHORIA MAGNETIC ELIXIR",p:4850,b:"Diseñador"},
+      {n:"EUPHORIA SOLAR ELIXIR",p:4850,b:"Diseñador"},
+      {n:"EUPHORIA BOLD ELIXIR",p:4850,b:"Diseñador"},
+      {n:"EUPHORIA SET",p:4535,b:"Diseñador"},
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function fmtP(p) { return '$' + p.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('catalogEmpty');
+      const cnt = document.getElementById('catalogCount');
+      const q = searchQuery.toLowerCase();
+      const filtered = CATALOG.filter(i =>
+        (activeFilter === 'all' || i.b === activeFilter) &&
+        (i.n.toLowerCase().includes(q) || i.b.toLowerCase().includes(q))
+      );
+      cnt.textContent = filtered.length + ' fragancias disponibles';
+      if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+      empty.style.display = 'none';
+      grid.innerHTML = filtered.map(i => {
+        const wa = 'https://wa.me/59898148932?text=' + encodeURIComponent('Hola! Quiero consultar por ' + i.n + '.');
+        const imgBase = 'assets/' + slug(i.n);
+        return `<div class="cat-item"><div class="cat-item-img"><img src="${imgBase}.jpg" alt="" loading="lazy" onerror="this.src.endsWith('.jpg')?(this.src='${imgBase}.avif'):this.src.endsWith('.avif')?(this.src='${imgBase}.png'):this.parentElement.style.display='none'"></div><p class="cat-item-brand">${esc(i.b)}</p><p class="cat-item-name">${esc(i.n)}</p><div class="cat-item-foot"><span class="cat-item-price">${fmtP(i.p)}</span><a href="${wa}" class="btn-wa-sm" target="_blank">Pedir</a></div></div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+    document.getElementById('catalogSearch').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+    renderCatalog();
+</script>
+</body>
+</html>
