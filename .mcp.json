@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "C:\\Users\\Feliv\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\tradingview-mcp.exe",
+      "args": ["stdio"]
+    }
+  }
+}
